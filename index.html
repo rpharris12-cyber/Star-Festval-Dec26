@@ -59,7 +59,7 @@ mark{background:none;color:var(--gold);font-weight:bold;border-bottom:2px solid 
 </head>
 <body>
 <div class="top">
- <div class="bar"><div class="seg"><button id="tc">Cue cards</button><button id="tf" class="on">Full sermon</button></div><button class="ic" id="sm">A−</button><button class="ic" id="lg">A+</button><button class="ic" id="th">☾</button></div>
+ <div class="bar"><div class="seg"><button id="tr">Reading intro</button><button id="tc">Cue cards</button><button id="tf" class="on">Full sermon</button></div><button class="ic" id="sm">A−</button><button class="ic" id="lg">A+</button><button class="ic" id="th">☾</button></div>
  <div class="dots" id="dots"></div>
 </div>
 <main id="app"></main>
@@ -144,6 +144,7 @@ var BEATS=[
  ["**Closing prayer.** Ends: **“Lord, our Rock and our Redeemer. Amen.”** Stop there",[17]]],
  link:"END. Finish on the Amen."}
 ];
+var INTRO='<div class="note" style="margin-top:0">Spoken by Richard \u00B7 before Neil reads Psalm 19 \u00B7 about 1\u00BD minutes</div><p class="note">Stand where you\u2019ll be seen. Unhurried. No slide needed.</p><p class="p">In a moment, Neil is going to read Psalm 19. Before he does, I want to tell you how to listen to it.</p><p class="p">It\u2019s a song, written by David, who was a shepherd before he was a king. He spent a lot of nights under open skies, and you can hear it in the writing.</p><div class="div">\u00B7 \u00B7 \u00B7</div><p class="p">It\u2019s a short psalm, and it moves in three steps. Listen for them.</p><p class="p">It begins with the sky: the whole of creation, and what it says without a single word.</p><p class="p">Then it turns. Quite suddenly, it stops looking up and starts talking about God\u2019s word, and what that does in a person\u2019s life.</p><p class="p">And it ends very quietly, with one person speaking to God.</p><p class="note">Pause.</p><p class="p">So if you\u2019ve got a Bible, you\u2019re welcome to follow along. If you\u2019d rather close your eyes, do that.</p><p class="p">But notice the turn. Notice where it happens, and what it turns to.</p><div class="div">\u00B7 \u00B7 \u00B7</div><p class="p">You\u2019ll hear it again this morning, in pieces. For now, just let it wash over you.</p><p class="note">Nod to Neil.</p><p class="p">Let\u2019s listen.</p>';
 var KEY=["Let me start with something big, something REALLY big.","Of course, it's our sun.","The sky has no words. The scroll does.","Not one star.","The power of a star, in a young woman's arms.","The God who made the stars came close. And you're welcome to come close to him.","God, if you're there, help me to know who you are","Look up. Read a little. Come close."];
 var st={view:'f',i:0,open:{},pt:{},fs:20,light:false};
 try{var s=JSON.parse(localStorage.getItem('sfc')||'{}');if(s.fs)st.fs=s.fs;if(s.light)st.light=s.light;if(typeof s.i==='number')st.i=Math.min(6,Math.max(0,s.i))}catch(e){}
@@ -166,9 +167,10 @@ function dots(){var h='';for(var k=0;k<7;k++)h+='<button data-d="'+k+'" class="'
 var TITLES=["1 The sun","2 David and the sky","3 The bridge","4 The star","5 The scroll","6 The child","7 Home"];
 function render(){
  apply();dots();
- $('#tc').className=st.view==='c'?'on':'';$('#tf').className=st.view==='f'?'on':'';
+ $('#tr').className=st.view==='r'?'on':'';$('#tc').className=st.view==='c'?'on':'';$('#dots').style.display=st.view==='r'?'none':'flex';$('#tf').className=st.view==='f'?'on':'';
  $('#navb').className='navb'+(st.view==='c'?'':' hidden');
- if(st.view==='c'){
+ if(st.view==='r'){app.innerHTML='<div class="card"><div class="lab">Reading introduction</div>'+INTRO+'</div>';}
+ else if(st.view==='c'){
   var b=BEATS[st.i],h='<div class="card"><div class="lab">Beat '+(st.i+1)+' of 7</div><h1>'+b.t+'</h1>';
   h+='<div class="open">“'+mk(b.open)+'”</div>';
   if(b.cues.length)h+='<div class="cues">'+b.cues.map(function(c){return '<span>'+mk(c)+'</span>'}).join('')+'</div>';
@@ -190,6 +192,7 @@ function render(){
 }
 function step(d){var n=st.i+d;if(n<0||n>6)return;st.i=n;save();render();window.scrollTo(0,0)}
 $('#pv').onclick=function(){step(-1)};$('#nx').onclick=function(){step(1)};
+$('#tr').onclick=function(){st.view='r';render();window.scrollTo(0,0)};
 $('#tc').onclick=function(){st.view='c';render();window.scrollTo(0,0)};
 $('#tf').onclick=function(){st.view='f';render();window.scrollTo(0,0)};
 $('#sm').onclick=function(){st.fs=Math.max(14,st.fs-2);save();apply()};
