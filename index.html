@@ -90,10 +90,12 @@ mark{background:none;color:var(--gold);font-weight:bold;border-bottom:2px solid 
  main{max-width:none;padding-left:16px;padding-right:16px}
 }
 @media (orientation:landscape) and (max-height:800px) and (min-width:900px){
- .bar{padding:6px 16px}.seg button{min-height:46px}.ic{min-height:46px}
- .dots{padding-bottom:6px}.dots button{height:34px}
- .navb{padding-top:8px;padding-bottom:calc(8px + env(safe-area-inset-bottom))}.navb button{min-height:52px}
- .sech{scroll-margin-top:110px}
+ .top{display:flex;align-items:center}
+ .bar{flex:1;padding:6px 8px}.seg button{min-height:44px;font-size:17px}.ic{min-height:44px;min-width:50px}
+ .dots{flex:none;padding:0 12px 0 4px;gap:6px}.dots button{flex:none;width:40px;height:40px}
+ .navb{padding-top:6px;padding-bottom:calc(6px + env(safe-area-inset-bottom))}.navb button{min-height:46px;font-size:18px}
+ main{padding-top:10px;padding-bottom:90px}
+ .sech{scroll-margin-top:80px}
 }
 @supports(padding:max(0px)){.bar,.dots{padding-left:max(10px,env(safe-area-inset-left));padding-right:max(10px,env(safe-area-inset-right))}}
 html{overscroll-behavior-y:contain}
@@ -121,8 +123,8 @@ var BEATS=[
  ["God is greater than anything we can imagine",[10]],
  ["I have no doubt: the night sky is one of the places I see it most",[12]]],
  link:"And I wonder what David would have made of all that. As I sat with Psalm 19… it mirrors the journey of the wise men."},
-{t:"David and the sky",open:"Here’s what I want to show you this morning.",cues:["Slide: dark star field, “Creation draws”"],pts:[
- ["Preview, personal: I wonder what David would have made of all that. As I sat with Psalm 19 it struck me how it mirrors the wise men. Matthew never mentions the Psalm; it’s just what I noticed. David, ~1000 years before Christmas: sky → God’s word → one person speaking to God",[0]],
+{t:"David and the sky",open:"And I wonder what David would have made of all that.",cues:["Slide: dark star field, “Creation draws”"],pts:[
+ ["As I sat with Psalm 19 it struck me how it mirrors the wise men. Matthew never mentions the Psalm; it’s just what I noticed. The Psalm moves: sky → God’s word → one person speaking to God",[0]],
  ["1000 years before Jesus, long before telescopes, David looked up and reached for words",[2]],
  ["**Psalm 19:1–4**, read in full",[3]],
  ["“Glory” = the splendour of who God is; makes you go quiet",[4]],
