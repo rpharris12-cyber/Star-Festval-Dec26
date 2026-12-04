@@ -2,7 +2,7 @@
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="format-detection" content="telephone=no">
@@ -104,8 +104,8 @@ p.key .slow{font-style:normal}
 }
 @supports(padding:max(0px)){.bar,.dots{padding-left:max(10px,env(safe-area-inset-left));padding-right:max(10px,env(safe-area-inset-right))}}
 html{overscroll-behavior-y:contain}
-html{max-width:100%;overflow-x:hidden}
-body{max-width:100%}
+html{width:100%;max-width:100%;overflow-x:hidden}
+body{width:100%;max-width:100%}
 main,.card,.top,.bar,.navb{max-width:100vw}
 main *{overflow-wrap:anywhere;min-width:0}
 .seg,.bar{min-width:0}.seg button{min-width:0;padding-left:2px;padding-right:2px}
@@ -320,6 +320,10 @@ function splitKeys(){Array.prototype.slice.call(document.querySelectorAll('#app 
  // p keeps 'after' content: reposition after kp
  if(after.some(hasTxt)){parent.insertBefore(p,kp.nextSibling)}else{parent.removeChild(p)}
 })}
+var VPC='width=device-width, initial-scale=1, viewport-fit=cover';
+function fixVP(){try{var m=document.querySelector('meta[name=viewport]');if(!m)return;m.setAttribute('content','width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover');window.scrollBy(0,0);setTimeout(function(){m.setAttribute('content',VPC);pgInd()},350)}catch(e){}}
+window.addEventListener('orientationchange',function(){keep(function(){});setTimeout(fixVP,60)});
+try{screen.orientation&&screen.orientation.addEventListener('change',function(){setTimeout(fixVP,60)})}catch(e){}
 var _render=render;render=function(){_render();splitKeys()};
 function nav(d){if(st.view==='c')step(d);else pageBy(d)}
 $('#pv').onclick=function(){nav(-1)};$('#nx').onclick=function(){nav(1)};
