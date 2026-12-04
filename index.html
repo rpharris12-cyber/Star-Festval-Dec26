@@ -2,13 +2,17 @@
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="format-detection" content="telephone=no">
 <meta name="robots" content="noindex, nofollow">
 <title>Star Festival Sermon: Cue Cards and Full Text</title>
 <style>
 :root{--bg:#0f1b33;--card:#18284a;--line:#2a3b60;--ink:#f3efe3;--mut:#9aa6c0;--gold:#d9b45a;--fs:20px}
 body.light{--bg:#faf7ef;--card:#fff;--line:#d9d2bf;--ink:#1c2233;--mut:#6b7185;--gold:#8a6a12}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,'Times New Roman',serif;line-height:1.5}
 .top{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
 .bar{display:flex;align-items:center;gap:6px;padding:8px 10px}
@@ -61,6 +65,39 @@ mark{background:none;color:var(--gold);font-weight:bold;border-bottom:2px solid 
 .dmb{display:flex;align-items:center;gap:8px;margin:0 0 12px;font-size:.62em;color:var(--mut)}
 .dmb button{border:1px solid var(--gold);background:none;color:var(--gold);border-radius:12px;padding:6px 12px;font:600 12px Georgia,serif;min-height:34px}
 .dmb span.k{white-space:normal}
+
+/* iPad mini 6: 744x1133 portrait, 1133x744 landscape */
+@media (min-width:700px){
+ .bar{padding:10px 16px;gap:10px}
+ .seg button{font-size:18px;min-height:52px}
+ .ic{min-width:56px;min-height:52px;font-size:18px}
+ .dots{padding:0 16px 10px;gap:8px}
+ .dots button{height:40px;font-size:16px;max-width:64px}
+ main{max-width:680px;padding:22px 24px 130px}
+ .card{padding:24px 26px 26px;border-radius:20px}
+ .lab{font-size:14px}
+ ul.pt li{padding-top:11px;padding-bottom:11px}
+ ul.pt li.tap{min-height:52px}
+ .cues{font-size:.7em}.cues span{padding:4px 12px}
+ .more{min-height:60px;font-size:19px}
+ .navb{padding:12px 24px calc(12px + env(safe-area-inset-bottom));gap:14px}
+ .navb button{min-height:64px;font-size:20px;border-radius:14px}
+ .pz{font-size:.55em;padding:1px 9px}
+ .dmb button{min-height:44px;font-size:15px;padding:8px 16px}
+ .sech{scroll-margin-top:140px;font-size:15px}
+}
+@media (min-width:1000px){
+ main{max-width:860px;padding-left:40px;padding-right:40px}
+}
+@media (orientation:landscape) and (max-height:800px) and (min-width:900px){
+ .bar{padding:6px 16px}.seg button{min-height:46px}.ic{min-height:46px}
+ .dots{padding-bottom:6px}.dots button{height:34px}
+ .navb{padding-top:8px;padding-bottom:calc(8px + env(safe-area-inset-bottom))}.navb button{min-height:52px}
+ .sech{scroll-margin-top:110px}
+}
+@supports(padding:max(0px)){.bar,.dots{padding-left:max(10px,env(safe-area-inset-left));padding-right:max(10px,env(safe-area-inset-right))}}
+html{overscroll-behavior-y:contain}
+button{touch-action:manipulation}
 </style>
 </head>
 <body>
@@ -78,7 +115,7 @@ var BEATS=[
  ["A million Earths fit inside it",[2]],
  ["Core: fifteen million degrees",[3]],
  ["Four million tonnes of mass into energy, every second. Say it twice",[4]],
- ["PAUSE *PAUSE 5 sec. Let it land.*",[5]],
+ ["PAUSE 5 sec. *Let it land.*",[5]],
  ["▼ **“Of course, it’s our sun. Our own star.”** PAUSE 2s",[6]],
  ["Not special: one ordinary star, hundreds of billions of galaxies",[8]],
  ["God is greater than anything we can imagine",[10]],
@@ -185,8 +222,10 @@ function dm(h){if(!st.dm)return h;DM.forEach(function(r){var i=(r[0]==="Look up.
 function legend(){return '<div class="dmb"><button id="dmt">Delivery marks: '+(st.dm?'ON':'OFF')+'</button><span class="k"><b>pause</b> \u00B7 \u25BC slow, drop voice \u00B7 \uD83D\uDC41 look up \u00B7 \u26A1 pick up pace</span></div>'}
 var SHORTCUE=["Sun reveal: million Earths, 15 million degrees, 4 million tonnes a second. Pause. \u201COf course, it\u2019s our sun.\u201D","Psalm 19:1, glory. David, 1000 years before Christmas. Bridge: sky \u2192 God\u2019s word \u2192 one person; star, scroll, child.","STAR: wise men, creation drew them, many of us began there. Skye setup. \u201CI\u2019ll come back to that mountain.\u201D Tag: Creation draws.","SCROLL: Ps 19:7. \u201CThe sky has no words. The scroll does.\u201D Herod, Bethlehem. Skye: \u201CNot one star.\u201D Tag: The Bible roots.","CHILD: Ps 19:14. Wise men knelt; sunrise; glory in a house. We say it so often it can lose its edge. \u201CThe power of a star, in a young woman\u2019s arms.\u201D So he came close. Tag: Christ is the glory.","HOME: take-home line. Look up. Read it again. Come close. Prayer; end on the Amen."];
 var KEY=["Let me start with something big, something REALLY big.","Of course, it's our sun.","The sky has no words. The scroll does.","Not one star.","The power of a star, in a young woman's arms.","The God who made the stars came close. And you're invited to come close to him.","God, if you're there, help me to know who you are","Look up. Read a little. Come close."];
-var st={view:'f',i:0,open:{},pt:{},dm:true,fs:20,light:false};
+var st={view:'f',i:0,open:{},pt:{},dm:true,fs:(window.innerWidth>=700?26:20),light:false};
 try{var s=JSON.parse(localStorage.getItem('sfc')||'{}');if(s.fs)st.fs=s.fs;if(s.light)st.light=s.light;if(s.dm===false)st.dm=false;if(typeof s.i==='number')st.i=Math.min(6,Math.max(0,s.i))}catch(e){}
+var WL=null;function wake(){try{if(navigator.wakeLock&&document.visibilityState==='visible'){navigator.wakeLock.request('screen').then(function(l){WL=l}).catch(function(){})}}catch(e){}}
+document.addEventListener('visibilitychange',wake);document.addEventListener('touchstart',function(){if(!WL||WL.released)wake()},{passive:true});wake();
 function save(){try{localStorage.setItem('sfc',JSON.stringify({fs:st.fs,light:st.light,i:st.i,dm:st.dm}))}catch(e){}}
 var app=document.getElementById('app');
 function $(s){return document.querySelector(s)}
@@ -239,7 +278,7 @@ $('#tr').onclick=function(){st.view='r';render();window.scrollTo(0,0)};
 $('#tc').onclick=function(){st.view='c';render();window.scrollTo(0,0)};
 $('#tf').onclick=function(){st.view='f';render();window.scrollTo(0,0)};
 $('#sm').onclick=function(){st.fs=Math.max(14,st.fs-2);save();apply()};
-$('#lg').onclick=function(){st.fs=Math.min(34,st.fs+2);save();apply()};
+$('#lg').onclick=function(){st.fs=Math.min(44,st.fs+2);save();apply()};
 $('#th').onclick=function(){st.light=!st.light;save();apply()};
 document.addEventListener('keydown',function(e){if(st.view!=='c')return;if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
 var tx=null;document.addEventListener('touchstart',function(e){tx=e.touches[0].clientX},{passive:true});
